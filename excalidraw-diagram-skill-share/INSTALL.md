@@ -36,6 +36,19 @@ excalidraw-diagram-skill-share/
    - Add `-Force` to replace an older install.
 3. Restart VS Code, or start a new Copilot chat.
 
+### Cross-platform installation
+Use Python 3.7+ from the unzipped folder:
+
+```bash
+python3 install.py
+python3 install.py --claude
+python3 install.py --force
+```
+
+The same package is available on Windows with `python install.py`.
+Installation on macOS and Linux is supported, but the drawing workflow still uses
+Windows-specific PowerShell and shortcuts and has not been validated on those systems.
+
 The installer copies the skill to `%USERPROFILE%\.copilot\skills\excalidraw-diagram`. It also replaces the `{{SKILL_DIR}}` placeholders in `SKILL.md` with your own absolute path, because the browser needs absolute paths to load the helpers and icon packs.
 
 ## Install (manual)

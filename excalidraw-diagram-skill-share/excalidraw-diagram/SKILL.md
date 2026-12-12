@@ -14,6 +14,7 @@ Skill folder: `{{SKILL_DIR}}`
 |---|---|
 | [scripts/helpers.js](scripts/helpers.js) | Drawing helper library (`H.*`), all through UI input |
 | [scripts/save-scene.ps1](scripts/save-scene.ps1) | Writes the copied scene to a versioned `.excalidraw` file |
+| [scripts/validate-package.py](scripts/validate-package.py) | Validates required files and all 54 library icon IDs |
 | [references/design-system.md](references/design-system.md) | Fonts, colors, card anatomy, spacing. **Read it every time.** |
 | [references/templates.md](references/templates.md) | Five layout specs in layout coordinates |
 | [references/icon-catalog.md](references/icon-catalog.md) | All 54 icons with id and meaning |
@@ -57,7 +58,7 @@ Phases: **A** open the editor, **B** tell the story, **C** design the layout, **
 10. **Bootstrap the helpers** once per page, and again after editing `helpers.js`:
 ```js
 await page.evaluate(()=>{const i=document.createElement('input');i.type='file';i.id='dg-boot';i.style.display='none';document.body.appendChild(i);});
-await page.locator('#dg-boot').setInputFiles('{{SKILL_DIR_JS}}\\scripts\\helpers.js');
+await page.locator('#dg-boot').setInputFiles('{{SKILL_DIR_JS}}/scripts/helpers.js');
 await page.evaluate(async()=>{const i=document.getElementById('dg-boot');localStorage.setItem('dg:helpers',await i.files[0].text());i.remove();});
 ```
    Start every later runPlaywrightCode call with:
@@ -68,7 +69,7 @@ const H = await new (async()=>{}).constructor('page', await page.evaluate(()=>lo
 11. **Load the icon libraries before drawing anything.** Packs that are already loaded are skipped.
 12. **Set up the canvas:** zoom so the layout fits the safe click zone, fix the origin, and open the Stats panel (Alt+/).
 ```js
-const D='{{SKILL_DIR_JS}}\\assets\\libraries\\';
+const D='{{SKILL_DIR_JS}}/assets/libraries/';
 const lib = await H.loadLibraries([D+'A052-patient-appointment-journey-v1.0.excalidrawlib', D+'B004-human-approval-in-ai-workflows-v1.0.excalidrawlib', D+'C015-disagreement-and-debate-v1.0.excalidrawlib']);
 const s = await H.setup({W:1420, H:1000});   // pass clear:true only after the user agrees (step 2)
 return {lib, s};

@@ -77,6 +77,15 @@ git clone https://github.com/anand121shah/excalidraw-ai-skill.git
 cd excalidraw-ai-skill\excalidraw-diagram-skill-share
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
+For macOS/Linux or a cross-platform Python setup:
+```bash
+cd excalidraw-ai-skill/excalidraw-diagram-skill-share
+python3 install.py
+python3 install.py --claude  # optional
+python3 install.py --force   # replace an existing install
+```
+The drawing workflow currently targets Windows; installation on macOS/Linux does not
+guarantee that the browser shortcuts or saving workflow will work there.
 You can also use **Code → Download ZIP**, unzip it, and run the same command from the `excalidraw-diagram-skill-share` folder.
 
 | Option | Effect |
